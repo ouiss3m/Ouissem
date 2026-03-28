@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Menu Avril 2026 — Ouissem</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:system-ui,-apple-system,sans-serif;background:#f9f7f2;color:#1a1a1a;padding:1rem;}
+.w{max-width:860px;margin:0 auto;}
+.t1{font-size:20px;font-weight:600;color:#1a1a1a;margin-bottom:3px;}
+.t2{font-size:13px;color:#888;margin-bottom:1rem;}
+.badges{display:flex;gap:5px;flex-wrap:wrap;margin-bottom:1rem;}
+.b{padding:3px 9px;border-radius:7px;font-size:11px;font-weight:500;}
+.bp{background:#FAECE7;color:#993C1D;}
+.bg{background:#EAF3DE;color:#3B6D11;}
+.bl{background:#E6F1FB;color:#185FA5;}
+.bk{background:#EEEDFE;color:#3C3489;}
+.season-bar{background:#fff;border:1px solid #e8e2d8;border-radius:8px;padding:9px 12px;margin-bottom:.75rem;font-size:12px;color:#666;line-height:1.6;}
+.refs{display:flex;gap:4px;flex-wrap:wrap;margin-bottom:.75rem;}
+.rb{padding:2px 7px;border-radius:4px;background:#FAEEDA;color:#854F0B;font-size:10px;font-weight:500;}
+.legend{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:1rem;}
+.leg{display:flex;align-items:center;gap:5px;font-size:12px;color:#555;}
+.dot{width:10px;height:10px;border-radius:50%;flex-shrink:0;}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:3px;margin-bottom:1rem;}
+.dow{text-align:center;font-size:10px;font-weight:600;color:#aaa;padding:4px 0;letter-spacing:.03em;}
+.day-cell{border-radius:6px;padding:4px 2px;cursor:pointer;border:1px solid #e8e2d8;background:#fff;min-height:44px;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:2px;-webkit-tap-highlight-color:transparent;transition:border-color .12s;}
+.day-cell:active{opacity:.7;}
+.day-cell.empty{background:transparent;border-color:transparent;cursor:default;pointer-events:none;}
+.day-cell.sel{border:2px solid #b8860b;background:#fffaf0;}
+.day-cell.ram{background:#EEEDFE;}
+.day-cell.hc{background:#E1F5EE;}
+.day-cell.pr{background:#FAEEDA;}
+.day-cell.norm{background:#fff;}
+.dn{font-size:12px;font-weight:600;color:#1a1a1a;line-height:1;}
+.dcol{width:6px;height:6px;border-radius:50%;flex-shrink:0;}
+.dtype{font-size:8px;color:#999;text-align:center;line-height:1.2;display:none;}
+.dkcal{font-size:8px;color:#bbb;display:none;}
+@media(min-width:420px){
+  .day-cell{min-height:54px;padding:5px 3px;}
+  .dn{font-size:13px;}
+  .dtype{display:block;}
+  .dcol{display:none;}
+}
+@media(min-width:580px){
+  .day-cell{min-height:64px;padding:7px 4px;}
+  .dtype{font-size:9px;}
+  .dkcal{display:block;}
+}
+.panel-wrap{background:#fff;border:1px solid #e8e2d8;border-radius:12px;padding:1.25rem;}
+.no-sel{text-align:center;padding:2rem;color:#bbb;font-size:13px;background:#fff;border:1px solid #e8e2d8;border-radius:12px;}
+.ph{display:flex;align-items:flex-start;gap:8px;margin-bottom:.75rem;flex-wrap:wrap;}
+.ptitle{font-size:15px;font-weight:600;color:#1a1a1a;flex:1;min-width:120px;}
+.pbadge{padding:3px 9px;border-radius:6px;font-size:11px;font-weight:600;white-space:nowrap;}
+.pb-norm{background:#EEEDFE;color:#3C3489;}
+.pb-hc{background:#E1F5EE;color:#085041;}
+.pb-pr{background:#FAEEDA;color:#854F0B;}
+.pb-ram{background:#D3D1C7;color:#2C2C2A;}
+.pkcal{font-size:11px;color:#aaa;width:100%;}
+.meal-block{margin-bottom:.8rem;}
+.mh{display:flex;align-items:baseline;gap:6px;margin-bottom:4px;flex-wrap:wrap;}
+.mtime{font-size:10px;color:#bbb;min-width:58px;flex-shrink:0;}
+.mname{font-size:13px;font-weight:600;color:#b8860b;flex:1;}
+.mkcal2{font-size:10px;color:#bbb;}
+.items{padding-left:0;}
+@media(min-width:380px){.items{padding-left:64px;}}
+.item{font-size:12px;color:#444;line-height:1.7;}
+.itag{display:inline-block;padding:0 4px;border-radius:3px;background:#FAEEDA;color:#854F0B;font-size:9px;font-weight:600;margin-left:3px;vertical-align:middle;}
+.divider{border:none;border-top:1px solid #f0ebe0;margin:.6rem 0;}
+.chips{display:flex;gap:5px;flex-wrap:wrap;margin-top:.75rem;}
+.chip{background:#f5f3ee;border-radius:6px;padding:3px 8px;font-size:11px;color:#666;}
+.chip.b{font-weight:600;color:#1a1a1a;}
+.ntip{margin-top:7px;padding:7px 11px;border-radius:8px;font-size:12px;line-height:1.5;}
+.ntip.green{background:#EAF3DE;color:#3B6D11;}
+.ntip.amber{background:#FAEEDA;color:#854F0B;}
+.ntip.blue{background:#E6F1FB;color:#185FA5;}
+.ntip.teal{background:#E1F5EE;color:#085041;}
+</style>
+</head>
+<body>
+<div class="w">
+
+<div class="t1">Avril 2026 — Menu mensuel</div>
+<div class="t2">Appuyer sur un jour pour voir le detail · 3 styles · produits de saison</div>
+
+<div class="badges">
+  <div class="b bp">P ~100g/j</div>
+  <div class="b bg">G ~148g/j</div>
+  <div class="b bl">L ~50g/j</div>
+  <div class="b bk">~1490 kcal/j</div>
+</div>
+
+<div class="season-bar">
+  <strong>Saison avril</strong> — asperges · epinards · petits pois · radis · fenouil · artichaut · brocolis · carottes nouvelles · fraises · cresson · blettes
+</div>
+
+<div class="refs">
+  <span class="rb">Dattes — Coran 19:25</span>
+  <span class="rb">Miel — Coran 16:69</span>
+  <span class="rb">Huile d'olive — Coran 24:35</span>
+  <span class="rb">Figue — Coran 95:1</span>
+  <span class="rb">Grenade — Coran 6:99</span>
+  <span class="rb">Nigelle — Sahih Bukhari</span>
+  <span class="rb">Talbina — Sahih Bukhari</span>
+  <span class="rb">Courge — Sahih Bukhari</span>
+  <span class="rb">Poisson — Coran 5:96</span>
+</div>
+
+<div class="legend">
+  <div class="leg"><div class="dot" style="background:#EEEDFE;border:1px solid #AFA9EC"></div>Normal</div>
+  <div class="leg"><div class="dot" style="background:#E1F5EE;border:1px solid #5DCAA5"></div>Hardcore</div>
+  <div class="leg"><div class="dot" style="background:#FAEEDA;border:1px solid #FAC775"></div>Prophetique</div>
+  <div class="leg"><div class="dot" style="background:#D3D1C7;border:1px solid #888780"></div>Ramadan (lun &amp; jeu)</div>
+</div>
+
+<div class="cal" id="cal"></div>
+<div id="panel"><div class="no-sel">Appuyer sur un jour pour voir le menu</div></div>
+
+</div>
+<script>
+var DAYS_FR=["Lun","Mar","Mer","Jeu","Ven","Sam","Dim"];
+var DOW_NAMES=["Lundi","Mardi","Mercredi","Jeudi","Vendredi","Samedi","Dimanche"];
+
+var april=[
+  {d:1,type:"norm",ramadan:false},{d:2,type:"hc",ramadan:true},
+  {d:3,type:"pr",ramadan:false},{d:4,type:"norm",ramadan:false},
+  {d:5,type:"hc",ramadan:false},{d:6,type:"pr",ramadan:true},
+  {d:7,type:"norm",ramadan:false},{d:8,type:"hc",ramadan:false},
+  {d:9,type:"pr",ramadan:true},{d:10,type:"norm",ramadan:false},
+  {d:11,type:"hc",ramadan:false},{d:12,type:"pr",ramadan:false},
+  {d:13,type:"norm",ramadan:true},{d:14,type:"hc",ramadan:false},
+  {d:15,type:"pr",ramadan:false},{d:16,type:"norm",ramadan:true},
+  {d:17,type:"hc",ramadan:false},{d:18,type:"pr",ramadan:false},
+  {d:19,type:"norm",ramadan:false},{d:20,type:"hc",ramadan:true},
+  {d:21,type:"pr",ramadan:false},{d:22,type:"norm",ramadan:false},
+  {d:23,type:"hc",ramadan:true},{d:24,type:"pr",ramadan:false},
+  {d:25,type:"norm",ramadan:false},{d:26,type:"hc",ramadan:false},
+  {d:27,type:"pr",ramadan:true},{d:28,type:"norm",ramadan:false},
+  {d:29,type:"hc",ramadan:false},{d:30,type:"pr",ramadan:true}
+];
+
+var season=[
+  "Asperges, epinards, radis, petits pois",
+  "Artichauts, fenouil, carottes nouvelles, blettes",
+  "Fraises, brocolis, cresson, asperges sauvages",
+  "Rhubarbe, petits pois, laitue, concombre",
+  "Fraises, asperges, radis, epinards"
+];
+
+var MENUS={
+"norm_false":{label:"Normal",badge:"pb-norm",kcal:1490,P:107,G:142,L:48,
+  meals:[
+    {time:"7h-7h30",name:"Petit dejeuner",kcal:380,items:[["50g pain complet + 1 oeuf coque",false],["150g fromage blanc 0%",false],["1 fruit de saison (fraise ou orange)",false],["Cafe ou the vert",false]]},
+    {time:"12h-13h",name:"Dejeuner",kcal:510,items:[["40g quinoa cru cuit la veille",false],["150g cabillaud vapeur ou thon naturel",false],["200g legumes de saison (asperges, epinards)",false],["30g fromage de chevre · 1 c.a.s. huile olive",false]]},
+    {time:"17h30",name:"Collation",kcal:200,items:[["150g skyr nature",false],["15g amandes · 1 fruit de saison",false]]},
+    {time:"20h-21h",name:"Diner",kcal:400,items:[["70g lentilles ou pois chiches (boite)",false],["2 oeufs ou 150g poulet grille",false],["200g legumes cuits · 1 c.a.s. huile colza",false],["1 fruit de saison",false]]}
+  ],tip:{cls:"green",txt:"Batch cooking : preparer quinoa + lentilles pour 2-3 jours en une fois."},water:null},
+
+"norm_true":{label:"Normal + Ramadan",badge:"pb-ram",kcal:1400,P:90,G:148,L:40,
+  meals:[
+    {time:"~5h30",name:"Suhoor",kcal:480,items:[["40g flocons d'avoine + 150g fromage blanc 0%",false],["1 c.a.c. miel · 15g amandes",false],["1 banane · grand verre d'eau",false]]},
+    {time:"~20h00",name:"Iftar",kcal:660,items:[["3 dattes + eau pour rompre",false],["150g poisson blanc vapeur",false],["70g lentilles boite rincees",false],["200g legumes saison · 1 c.a.s. huile olive",false],["1 orange",false]]},
+    {time:"~22h00",name:"Collation (facultatif)",kcal:250,items:[["150g skyr nature",false],["15g noix · fruits rouges",false]]}
+  ],tip:{cls:"blue",txt:"Hydratation : 2L d'eau minimum entre Iftar et Suhoor."},water:"2L d'eau entre Iftar et Suhoor."},
+
+"hc_false":{label:"Hardcore",badge:"pb-hc",kcal:1470,P:112,G:135,L:46,
+  meals:[
+    {time:"7h-7h30",name:"Petit dejeuner",kcal:370,items:[["40g flocons avoine + 150g fromage blanc 0%",false],["1 c.a.c. miel · 15g noix de cajou",false],["1 fruit (banane ou pomme)",false]]},
+    {time:"12h-13h",name:"Dejeuner — assemblage 3 min",kcal:450,items:[["1 boite thon naturel 120g egoutee",false],["1 boite pois chiches 200g rincee",false],["100g carottes rappees + concombre",false],["Huile olive + citron + cumin (pot a part)",false]]},
+    {time:"17h30",name:"Collation",kcal:210,items:[["150g skyr nature + 15g amandes",false],["1 fruit de saison",false]]},
+    {time:"20h-21h",name:"Diner",kcal:440,items:[["1 boite maquereau naturel 190g",false],["1 boite lentilles 265g rincee",false],["100g epinards frais",false],["1 c.a.s. huile colza · 2 oeufs durs",false]]}
+  ],tip:{cls:"teal",txt:"Cuire 6-8 oeufs durs le dimanche soir — ils tiennent 5 jours au frigo."},water:null},
+
+"hc_true":{label:"Hardcore + Ramadan",badge:"pb-ram",kcal:1390,P:88,G:140,L:38,
+  meals:[
+    {time:"~5h30",name:"Suhoor",kcal:490,items:[["40g flocons avoine + 150g fromage blanc 0%",false],["1 c.a.c. miel · 1 banane",false],["1 oeuf dur prepare a l'avance · 15g amandes",false]]},
+    {time:"~20h00",name:"Iftar",kcal:640,items:[["3 dattes + eau",false],["1 boite thon naturel 120g",false],["1 boite lentilles vertes 265g rincee",false],["100g carottes rappees · 1 c.a.s. huile olive",false],["1 orange",false]]},
+    {time:"~22h00",name:"Collation (facultatif)",kcal:250,items:[["150g skyr · 15g noix · fruits rouges",false]]}
+  ],tip:{cls:"blue",txt:"Tout le diner est en conserve — zero cuisson, assemblage 3 min apres 20h."},water:"2L d'eau entre Iftar et Suhoor."},
+
+"pr_false":{label:"Prophetique",badge:"pb-pr",kcal:1490,P:98,G:158,L:46,
+  meals:[
+    {time:"7h-7h30",name:"Petit dejeuner",kcal:385,items:[["Talbina : 40g orge + 200ml lait chaud",true],["1 c.a.c. miel pur · 5 dattes (35g)",true],["1 c.a.c. graines de nigelle",true],["1 c.a.c. huile d'olive a jeun",true]]},
+    {time:"12h-13h",name:"Dejeuner",kcal:455,items:[["1 boite thon naturel (Coran 5:96)",true],["100g pois chiches · 100g concombre",true],["3 figues fraiches ou seches",true],["1 c.a.s. huile olive + vinaigre cidre",true]]},
+    {time:"17h30",name:"Collation",kcal:220,items:[["200ml lait entier · 1 c.a.c. miel",true],["5 dattes (35g)",true]]},
+    {time:"20h-21h",name:"Diner",kcal:430,items:[["150g agneau maigre grille (Sunna)",true],["200g courge/courgette cuite (Sahih Bukhari)",true],["80g lentilles boite · 1 c.a.s. huile olive",true],["Curcuma, cumin, ail, gingembre",true],["100ml jus de grenade (Coran 6:99)",true]]}
+  ],tip:{cls:"amber",txt:"P = aliment prophetique. La Talbina fortifie le coeur selon le Prophete (saw)."},water:null},
+
+"pr_true":{label:"Prophetique + Ramadan",badge:"pb-ram",kcal:1390,P:82,G:156,L:40,
+  meals:[
+    {time:"~5h30",name:"Suhoor",kcal:492,items:[["Talbina : 40g orge + 200ml lait + miel",true],["7 dattes Ajwa (Sahih Muslim)",true],["1 c.a.c. graines de nigelle (Sahih Bukhari)",true]]},
+    {time:"~20h00",name:"Iftar",kcal:650,items:[["3 dattes pour rompre (Sunna)",true],["Eau tiede avec miel + citron",true],["150g agneau maigre ou poisson grille",true],["200g courge mijotee (Sahih Bukhari)",true],["1 c.a.s. huile olive · 100ml jus grenade",true]]},
+    {time:"~22h00",name:"Collation (facultatif)",kcal:238,items:[["200ml lait chaud + 1 c.a.c. miel",true],["3 figues seches (Coran 95:1)",true]]}
+  ],tip:{cls:"amber",txt:"7 dattes Ajwa au Suhoor : recommandees par le Prophete (saw) pour la protection du jour de jeune."},water:"2L d'eau entre Iftar et Suhoor. Eau tiede preferee."}
+};
+
+var selected=null;
+var DOT_COLORS={ram:"#C4BEEC",hc:"#7ED9B8",pr:"#F5C270",norm:"#ddd"};
+
+function getKey(d){return d.type+"_"+d.ramadan;}
+function getCellClass(d){if(d.ramadan)return "ram";return d.type==="hc"?"hc":d.type==="pr"?"pr":"norm";}
+function getTypeLabel(d){
+  if(d.ramadan) return d.type==="pr"?"Proph+Ram":d.type==="hc"?"HC+Ram":"Ram";
+  return d.type==="hc"?"Hardcore":d.type==="pr"?"Prophetique":"Normal";
+}
+function getDotColor(d){return d.ramadan?DOT_COLORS.ram:(DOT_COLORS[d.type]||DOT_COLORS.norm);}
+function getWeek(day){return Math.floor((day+1)/7);}
+
+function buildCal(){
+  var el=document.getElementById('cal');
+  var h='';
+  DAYS_FR.forEach(function(d){h+='<div class="dow">'+d+'</div>';});
+  h+='<div class="day-cell empty"></div>';
+  h+='<div class="day-cell empty"></div>';
+  april.forEach(function(d){
+    var cc=getCellClass(d);
+    var lbl=getTypeLabel(d);
+    var kcal=MENUS[getKey(d)].kcal;
+    var dotCol=getDotColor(d);
+    h+='<div class="day-cell '+cc+(selected===d.d?' sel':'')+'" onclick="selectDay('+d.d+')">';
+    h+='<div class="dn">'+d.d+'</div>';
+    h+='<div class="dcol" style="background:'+dotCol+'"></div>';
+    h+='<div class="dtype">'+lbl+'</div>';
+    h+='<div class="dkcal">'+kcal+'</div>';
+    h+='</div>';
+  });
+  el.innerHTML=h;
+}
+
+function selectDay(day){
+  selected=day;
+  buildCal();
+  renderPanel(day);
+  setTimeout(function(){
+    var p=document.getElementById('panel');
+    if(p) p.scrollIntoView({behavior:'smooth',block:'start'});
+  },60);
+}
+
+function renderPanel(day){
+  var el=document.getElementById('panel');
+  var dobj=null;
+  for(var i=0;i<april.length;i++){if(april[i].d===day){dobj=april[i];break;}}
+  if(!dobj){el.innerHTML='<div class="no-sel">Jour introuvable</div>';return;}
+  var m=MENUS[getKey(dobj)];
+  var wk=getWeek(day);
+  var sn=season[Math.min(wk,season.length-1)];
+  var dowIdx=(day+1)%7;
+  var dateStr=DOW_NAMES[dowIdx]+" "+day+" avril 2026";
+  var h='<div class="panel-wrap">';
+  h+='<div class="ph"><span class="ptitle">'+dateStr+'</span><span class="pbadge '+m.badge+'">'+m.label+'</span><span class="pkcal">'+m.kcal+' kcal · P'+m.P+'g · G'+m.G+'g · L'+m.L+'g</span></div>';
+  h+='<div class="ntip green">Saison : '+sn+'</div>';
+  m.meals.forEach(function(meal,i){
+    if(i>0) h+='<div class="divider"></div>';
+    h+='<div class="meal-block"><div class="mh"><span class="mtime">'+meal.time+'</span><span class="mname">'+meal.name+'</span><span class="mkcal2">~'+meal.kcal+' kcal</span></div><div class="items">';
+    meal.items.forEach(function(it){
+      h+='<div class="item">· '+it[0]+(it[1]?'<span class="itag">P</span>':'')+'</div>';
+    });
+    h+='</div></div>';
+  });
+  h+='<div class="divider"></div><div class="chips"><div class="chip b">'+m.kcal+' kcal</div><div class="chip">P '+m.P+'g</div><div class="chip">G '+m.G+'g</div><div class="chip">L '+m.L+'g</div></div>';
+  if(m.water) h+='<div class="ntip blue">'+m.water+'</div>';
+  h+='<div class="ntip '+m.tip.cls+'">'+m.tip.txt+'</div>';
+  h+='</div>';
+  el.innerHTML=h;
+}
+
+buildCal();
+</script>
+</body>
+</html>
